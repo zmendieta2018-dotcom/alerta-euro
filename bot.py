@@ -9,7 +9,7 @@ CHAT_ID = "7239171487"
 API_URL = "https://open.er-api.com/v6/latest/EUR"
 TZ = ZoneInfo("America/Lima")
 TOLERANCIA_MIN = 45
-HORARIOS = {"00:25": 0 * 60 + 25, "10:00": 10 * 60, "13:00": 13 * 60, "15:00": 15 * 60}
+HORARIOS = {"10:00": 10 * 60, "13:00": 13 * 60, "15:00": 15 * 60}
 
 
 def obtener_eur_pen():
@@ -22,13 +22,13 @@ def obtener_eur_pen():
 
 
 def horarios_permitidos(tasa):
-    if tasa < 1.00:
+    if tasa < 3.85:
         return []
     if tasa <= 3.90:
-        return ["00:25", "10:00"]
+        return ["10:00"]
     if tasa < 4.00:
-        return ["00:25", "10:00", "13:00"]
-    return ["00:25", "10:00", "13:00", "15:00"]
+        return ["10:00", "13:00"]
+    return ["10:00", "13:00", "15:00"]
 
 
 def horario_actual(ahora):
@@ -59,7 +59,7 @@ def main():
     print(f"[{ahora:%Y-%m-%d %H:%M} Lima] EUR/PEN = {tasa:.4f} | franja: {franja} | permitidos: {permitidos}")
 
     if not permitidos:
-        print("EUR/PEN menor a 1.00: no se envía alerta.")
+        print("EUR/PEN menor a 3.85: no se envía alerta.")
         return
     if franja is None:
         print("Fuera de la ventana horaria de alerta: no se envía.")
@@ -69,7 +69,7 @@ def main():
         return
 
     mensaje = (
-        "💶 Alerta EUR/PEN (PRUEBA)\n\n"
+        "💶 Alerta EUR/PEN\n\n"
         f"Hola Zaid, el euro está en S/ {tasa:.4f}.\n"
         f"🕒 Hora (Lima): {ahora:%d/%m/%Y %H:%M}\n"
         f"📍 Franja de alerta: {franja}"
